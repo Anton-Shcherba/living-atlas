@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1a1e24">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSI4IiBmaWxsPSIjMTcxYzI0Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNCAyKSI+PHBhdGggc3Ryb2tlPSIjZjRjYzkzIiBzdHJva2Utd2lkdGg9IjIuMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIiBkPSJNNy41IDRjLjIgNSAxIDExIDQuMyAxNEM4IDIzIDUuMyAyNS4zIDIgMjZjMi42LjQgNC4zLjggNi43LjctMSAyLjQtMi43IDQuNC00IDUuNyAzLjItLjMgNS4zLS45IDcuNy0yIDEuNiA0LjUgNSA3LjIgNy42IDkuOSAxLjctNy45IDQuMS05LjkgOC43LTExLjhDMzMgMjYuOCAzNiAyNSAzOCAyMWMtNC45LS40LTcuNC0xLjYtMTAuMS01LjNDMjUuOSAxMyAyMiAxMiAxOCAxMiAxNSA4LjMgMTEgNS44IDcuNSA0WiIvPjxwYXRoIHN0cm9rZT0iI2Y0Y2M5MyIgc3Ryb2tlLXdpZHRoPSIyLjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIgZD0iTTE4IDEyYy41LTIuNCAyLTUuNSAzLjUtNy4zIDEuOSAzLjYgMiA1LjcgMi4xIDhNMTIgMTBsNCA0bTQgMjZjLTEuMi0xMC4zIDAtMTUgNS0xOC4yIi8+PHBhdGggZmlsbD0iI2Y0Y2M5MyIgc3Ryb2tlPSJub25lIiBkPSJNMTkuMiAxNmMzLjUtLjIgNS43IDEuNCA2IDMuMy0yLjQuNC00LjgtLjgtNi0zLjNabTE0LjEgNEwzOCAyMWwtMi4yIDN6TTMxIDJsMS4yIDQuMSAzLjkgMS4yLTMuOSAxLjFMMzEgMTIuNWwtMS4yLTQuMS0zLjktMS4xIDMuOS0xLjJaIi8+PC9nPjwvc3ZnPg==">
-<title>Живой атлас · 54</title>
+<title>Живой атлас · 54.1</title>
 
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -507,7 +507,16 @@ summary{max-width:100%;padding:14px 0}
 #folioOpen{display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:100%;height:100%;color:inherit;background:transparent;padding:0 3px;border-radius:7px;line-height:1;white-space:normal}
 #folioOpen svg{width:15px;height:15px;color:var(--warm);flex:none;align-self:center;opacity:.94;margin-top:3px}
 #folioOpen #number{margin:4px 0 0}
-#effect:not([hidden])~#folioOpen,#notice:not([hidden])~#folioOpen{display:none}
+/* Во время настройки подсказка замещает только имя и счётчик. */
+#effect:not([hidden])~#folioOpen,#notice:not([hidden])~#folioOpen{display:inline-flex;flex-shrink:0;gap:0;min-height:0}
+:is(#effect,#notice):not([hidden])~#folioOpen :is(#activeName,#number){display:none}
+.traceBand>.bar:has(> :is(#effect,#notice):not([hidden])){flex-wrap:nowrap}
+.bar :is(#effect,#notice):not([hidden]){min-width:0;line-height:1.09}
+@container atlasBar (max-width:245px){
+ :is(#effect,#notice):not([hidden])~#folioOpen .folioChip{width:26px;height:24px;padding:0;gap:0;font-size:0;justify-content:center}
+ :is(#effect,#notice):not([hidden])~#folioOpen .folioChip svg{width:14px;height:14px}
+ .bar :is(#effect,#notice):not([hidden]){font-size:11.5px}
+}
 #folioOpen:focus-visible{outline-offset:0}
 #folio{border:1px solid #49515c;box-shadow:0 24px 80px #070d18b3;padding:0;border-radius:20px;color:#f8edda;background:#15191f;overflow:hidden;width:min(95vw,824px);max-width:95vw;max-height:calc(95vh - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:calc(95dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));overscroll-behavior:contain;color-scheme:dark;margin:auto}
 #folio[open]{display:flex;flex-direction:column}
@@ -537,7 +546,7 @@ html:has(#folio[open]),body:has(#folio[open]){overflow:hidden;overscroll-behavio
 </style>
 <main>
 <header>
-<div class="brand"><svg viewBox="0 0 40 44" width="36" height="40" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7.5 4c.2 5 1 11 4.3 14C8 23 5.3 25.3 2 26c2.6.4 4.3.8 6.7.7-1 2.4-2.7 4.4-4 5.7 3.2-.3 5.3-.9 7.7-2 1.6 4.5 5 7.2 7.6 9.9 1.7-7.9 4.1-9.9 8.7-11.8C33 26.8 36 25 38 21c-4.9-.4-7.4-1.6-10.1-5.3C25.9 13 22 12 18 12 15 8.3 11 5.8 7.5 4Z"/><path d="M18 12c.5-2.4 2-5.5 3.5-7.3 1.9 3.6 2 5.7 2.1 8M12 10l4 4m4 26c-1.2-10.3 0-15 5-18.2"/><path fill="currentColor" stroke="none" d="M19.2 16c3.5-.2 5.7 1.4 6 3.3-2.4.4-4.8-.8-6-3.3Zm14.1 4L38 21l-2.2 3zM31 2l1.2 4.1 3.9 1.2-3.9 1.1L31 12.5l-1.2-4.1-3.9-1.1 3.9-1.2Z"/></svg><div><h1>Живой атлас</h1><small><b>v54</b> · ≈31 ч работы</small></div></div>
+<div class="brand"><svg viewBox="0 0 40 44" width="36" height="40" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7.5 4c.2 5 1 11 4.3 14C8 23 5.3 25.3 2 26c2.6.4 4.3.8 6.7.7-1 2.4-2.7 4.4-4 5.7 3.2-.3 5.3-.9 7.7-2 1.6 4.5 5 7.2 7.6 9.9 1.7-7.9 4.1-9.9 8.7-11.8C33 26.8 36 25 38 21c-4.9-.4-7.4-1.6-10.1-5.3C25.9 13 22 12 18 12 15 8.3 11 5.8 7.5 4Z"/><path d="M18 12c.5-2.4 2-5.5 3.5-7.3 1.9 3.6 2 5.7 2.1 8M12 10l4 4m4 26c-1.2-10.3 0-15 5-18.2"/><path fill="currentColor" stroke="none" d="M19.2 16c3.5-.2 5.7 1.4 6 3.3-2.4.4-4.8-.8-6-3.3Zm14.1 4L38 21l-2.2 3zM31 2l1.2 4.1 3.9 1.2-3.9 1.1L31 12.5l-1.2-4.1-3.9-1.1 3.9-1.2Z"/></svg><div><h1>Живой атлас</h1><small><b>v54.1</b> · ≈31 ч работы</small></div></div>
 <div class="tools">
 <button id="favorite" title="Сохранить зверя на устройстве" aria-label="Сохранить зверя на устройстве" aria-pressed="false"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C9.5 18.7 2 14 2 8.3 2 2.4 9.2 1.1 12 6c2.8-4.9 10-3.6 10 2.3C22 14 14.5 18.7 12 21Z"/></svg><span id="favoriteCount" aria-hidden="true"></span></button>
 <button id="share" title="Скопировать ссылку" aria-label="Скопировать ссылку"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14c2.4 2 5.4 1.4 7.2-.4l3-3a4.8 4.8 0 0 0-6.8-6.8l-1.9 2M14 10c-2.4-2-5.4-1.4-7.2.4l-3 3a4.8 4.8 0 0 0 6.8 6.8l1.9-2" /></svg></button>
